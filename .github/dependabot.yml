@@ -1,16 +1,23 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
-    versioning-strategy: increase
-
-  - package-ecosystem: github-actions
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
+- package-ecosystem: npm
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  versioning-strategy: increase
+  groups:
+    all-npm-deps:
+      patterns:
+      - "*"
+- package-ecosystem: github-actions
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  groups:
+    all-github-actions:
+      patterns:
+      - "*"
